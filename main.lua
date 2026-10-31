@@ -4,7 +4,7 @@ end
 local Lib = {}
 local Blur = loadstring(game:HttpGet("https://raw.githubusercontent.com/RedTree1222/MacOSLibrary/main/Blur.luau"))()
 local LucideIcons = loadstring(game:HttpGet("https://raw.githubusercontent.com/latte-soft/lucide-roblox/master/lib/Icons.luau"))()
-Lib.ButtonStyle = "Modern"
+Lib.ButtonStyle = "Lotus"
 Lib.FolderName = "MacOSLibrary"
 local Sections = {}
 local Workareas = {}
@@ -29,6 +29,7 @@ local RefreshKeybindsUI = nil
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
+local TextService = game:GetService("TextService")
 local function Tp(ins, pos, time)
     TweenService:Create(ins, TweenInfo.new(time, Enum.EasingStyle.Quart, Enum.EasingDirection.InOut), {Position = pos}):Play()
 end
@@ -36,7 +37,8 @@ local ThemeElements = {}
 local HttpService = game:GetService("HttpService")
 local ConfigManager = {
     Elements = {},
-    CurrentTheme = "light"
+    CurrentTheme = "dark",
+    AccentColor = Color3.fromRGB(168, 85, 247)
 }
 function ConfigManager:Save(name)
     local Data = { Elements = {}, Keybinds = {} }
@@ -162,7 +164,7 @@ function ConfigManager:LoadUISettings()
     end
 end
 local CurrentTheme = ConfigManager.CurrentTheme
-local CurrentAccentColor = Color3.fromRGB(21, 103, 251)
+local CurrentAccentColor = Color3.fromRGB(168, 85, 247)
 local IconMap = {
     ["arrow-left-to-line"] = "rbxassetid://10709768114",
     ["refresh-ccw"] = "rbxassetid://10734933056",
@@ -338,7 +340,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
     Kb_title.BackgroundTransparency = 1
     Kb_title.Position = UDim2.new(0, 15, 0, 0)
     Kb_title.Size = UDim2.new(1, -30, 1, 0)
-    Kb_title.Font = Enum.Font.BuilderSansMedium
+    Kb_title.Font = Enum.Font.GothamMedium
     Kb_title.Text = "Keybinds"
     Kb_title.TextSize = 14
     Kb_title.TextXAlignment = Enum.TextXAlignment.Left
@@ -701,7 +703,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
     Searchtextbox.ClipsDescendants = true
     Searchtextbox.Position = UDim2.new(0, 34, 0, 0)
     Searchtextbox.Size = UDim2.new(1, -34, 1, 0)
-    Searchtextbox.Font = Enum.Font.BuilderSansMedium
+    Searchtextbox.Font = Enum.Font.GothamMedium
     Searchtextbox.LineHeight = 1
       Searchtextbox.TextYAlignment = Enum.TextYAlignment.Center
     Searchtextbox.PlaceholderText = "Search"
@@ -817,7 +819,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
     Close.BackgroundColor3 = Color3.fromRGB(254, 94, 86)
     Close.Size = UDim2.new(0, 16, 0, 16)
     Close.AutoButtonColor = false
-    Close.Font = Enum.Font.SourceSans
+    Close.Font = Enum.Font.Gotham
     Close.Text = ""
     Close.TextColor3 = Color3.fromRGB(255, 50, 50)
     Close.TextSize = 14
@@ -855,7 +857,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
     Minimize.BackgroundColor3 = Color3.fromRGB(255, 189, 46)
     Minimize.Size = UDim2.new(0, 16, 0, 16)
     Minimize.AutoButtonColor = false
-    Minimize.Font = Enum.Font.SourceSans
+    Minimize.Font = Enum.Font.Gotham
     Minimize.Text = ""
     Minimize.TextColor3 = Color3.fromRGB(255, 50, 50)
     Minimize.TextSize = 14
@@ -868,7 +870,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
     Resize.BackgroundColor3 = Color3.fromRGB(39, 200, 63)
     Resize.Size = UDim2.new(0, 16, 0, 16)
     Resize.AutoButtonColor = false
-    Resize.Font = Enum.Font.SourceSans
+    Resize.Font = Enum.Font.Gotham
     Resize.Text = ""
     Resize.TextColor3 = Color3.fromRGB(255, 50, 50)
     Resize.TextSize = 14
@@ -985,7 +987,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
     Title.BorderSizePixel = 2
     Title.Position = UDim2.new(0, 16, 0, 16)
     Title.Size = UDim2.new(1, -32, 0, 30)
-    Title.Font = Enum.Font.BuilderSansBold
+    Title.Font = Enum.Font.GothamBold
     Title.LineHeight = 1.180
     RegisterTheme(Title, "TextColor3", Color3.fromRGB(15, 15, 20), Color3.fromRGB(240, 240, 245))
     Title.TextSize = 22
@@ -1098,7 +1100,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
     Notifbutton1.Position = UDim2.new(0.0559210554, 0, 0.817679524, 0)
     Notifbutton1.Size = UDim2.new(0, 270, 0, 50)
     Notifbutton1.ZIndex = 102
-    Notifbutton1.Font = Enum.Font.BuilderSans
+    Notifbutton1.Font = Enum.Font.Gotham
     Notifbutton1.Text = "OK"
     Notifbutton1.TextColor3 = Color3.fromRGB(255, 255, 255)
     Notifbutton1.TextSize = 21
@@ -1147,7 +1149,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
     KpTitle.Position = UDim2.new(0, 0, 0, 30)
     KpTitle.Size = UDim2.new(1, 0, 0, 50)
     KpTitle.ZIndex = 102
-    KpTitle.Font = Enum.Font.BuilderSansMedium
+    KpTitle.Font = Enum.Font.GothamMedium
     KpTitle.Text = "Press a key to bind..."
     RegisterTheme(KpTitle, "TextColor3", Color3.fromRGB(95, 95, 95), Color3.fromRGB(200, 200, 200))
     KpTitle.TextSize = 24
@@ -1159,7 +1161,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
     KpSub.Position = UDim2.new(0, 0, 0, 80)
     KpSub.Size = UDim2.new(1, 0, 0, 30)
     KpSub.ZIndex = 102
-    KpSub.Font = Enum.Font.BuilderSans
+    KpSub.Font = Enum.Font.Gotham
     KpSub.Text = "Press ESC to cancel"
     RegisterTheme(KpSub, "TextColor3", Color3.fromRGB(140, 140, 155), Color3.fromRGB(150, 150, 170))
     KpSub.TextSize = 16
@@ -1171,7 +1173,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
     Notiftitle.Position = UDim2.new(0.167763159, 0, 0.375690609, 0)
     Notiftitle.Size = UDim2.new(0, 200, 0, 50)
     Notiftitle.ZIndex = 102
-    Notiftitle.Font = Enum.Font.BuilderSansMedium
+    Notiftitle.Font = Enum.Font.GothamMedium
     Notiftitle.Text = "Notice"
     RegisterTheme(Notiftitle, "TextColor3", Color3.fromRGB(95, 95, 95), Color3.fromRGB(200, 200, 200))
     Notiftitle.TextSize = 28
@@ -1183,7 +1185,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
     Notiftext.Position = UDim2.new(0.0822368413, 0, 0.513812184, 0)
     Notiftext.Size = UDim2.new(0, 254, 0, 66)
     Notiftext.ZIndex = 102
-    Notiftext.Font = Enum.Font.BuilderSans
+    Notiftext.Font = Enum.Font.Gotham
     Notiftext.Text = "We would like to contact you regarding your car's extended warranty."
     RegisterTheme(Notiftext, "TextColor3", Color3.fromRGB(95, 95, 95), Color3.fromRGB(200, 200, 200))
     Notiftext.TextSize = 16
@@ -1219,7 +1221,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
     Notif2title.Position = UDim2.new(0.167763159, 0, 0.375690609, 0)
     Notif2title.Size = UDim2.new(0, 200, 0, 50)
     Notif2title.ZIndex = 102
-    Notif2title.Font = Enum.Font.BuilderSansMedium
+    Notif2title.Font = Enum.Font.GothamMedium
     Notif2title.Text = "Notice"
     RegisterTheme(Notif2title, "TextColor3", Color3.fromRGB(95, 95, 95), Color3.fromRGB(200, 200, 200))
     Notif2title.TextSize = 28
@@ -1231,7 +1233,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
     Notif2text.Position = UDim2.new(0.0822368413, 0, 0.513812184, 0)
     Notif2text.Size = UDim2.new(0, 254, 0, 66)
     Notif2text.ZIndex = 102
-    Notif2text.Font = Enum.Font.BuilderSans
+    Notif2text.Font = Enum.Font.Gotham
     Notif2text.Text = "We would like to contact you regarding your car's extended warranty."
     RegisterTheme(Notif2text, "TextColor3", Color3.fromRGB(95, 95, 95), Color3.fromRGB(200, 200, 200))
     Notif2text.TextSize = 16
@@ -1243,7 +1245,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
     Notif2button1.Position = UDim2.new(0.0559210517, 0, 0.715469658, 0)
     Notif2button1.Size = UDim2.new(0, 270, 0, 40)
     Notif2button1.ZIndex = 102
-    Notif2button1.Font = Enum.Font.BuilderSans
+    Notif2button1.Font = Enum.Font.Gotham
     Notif2button1.Text = "Sure!"
     Notif2button1.TextColor3 = Color3.fromRGB(255, 255, 255)
     Notif2button1.TextSize = 21
@@ -1280,7 +1282,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
     Notif2button2.Position = UDim2.new(0.0526315793, 0, 0.842541456, 0)
     Notif2button2.Size = UDim2.new(0, 270, 0, 40)
     Notif2button2.ZIndex = 102
-    Notif2button2.Font = Enum.Font.BuilderSans
+    Notif2button2.Font = Enum.Font.Gotham
     Notif2button2.Text = "Go away."
     RegisterTheme(Notif2button2, "TextColor3", Color3.fromRGB(95, 95, 95), Color3.fromRGB(200, 200, 200))
     Notif2button2.TextSize = 21
@@ -1424,7 +1426,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
         T1.Position = UDim2.new(0.234690696, 0, 0.193464488, 0)
         T1.Size = UDim2.new(0, 327, 0, 25)
         T1.ZIndex = 1002
-        T1.Font = Enum.Font.BuilderSansMedium
+        T1.Font = Enum.Font.GothamMedium
         T1.Text = text1
         T1.TextTransparency = 1
         RegisterTheme(T1, "TextColor3", Color3.fromRGB(95, 95, 95), Color3.fromRGB(200, 200, 200))
@@ -1439,7 +1441,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
         T2.Position = UDim2.new(0.236927822, 0, 0.470085472, 0)
         T2.Size = UDim2.new(0, 326, 0, 52)
         T2.ZIndex = 1002
-        T2.Font = Enum.Font.BuilderSans
+        T2.Font = Enum.Font.Gotham
         T2.Text = text2
         T2.TextTransparency = 1
         RegisterTheme(T2, "TextColor3", Color3.fromRGB(95, 95, 95), Color3.fromRGB(200, 200, 200))
@@ -1611,7 +1613,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
         Sidebardivider.BorderSizePixel = 2
         Sidebardivider.Position = UDim2.new(0, 0, 0.00215982716, 0)
         Sidebardivider.Size = UDim2.new(0, IsSidebarCollapsed and 34 or (ExpandedSidebarWidth - 7), 0, 20)
-        Sidebardivider.Font = Enum.Font.BuilderSansBold
+        Sidebardivider.Font = Enum.Font.GothamBold
         Sidebardivider.Text = string.upper(name or "")
         RegisterTheme(Sidebardivider, "TextColor3", Color3.fromRGB(140, 140, 155), Color3.fromRGB(100, 100, 120))
         Sidebardivider.TextSize = 10
@@ -1648,7 +1650,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
         Sidebar2.Size = UDim2.new(0, IsSidebarCollapsed and 34 or (ExpandedSidebarWidth - 7), 0, 34)
         Sidebar2.ZIndex = 20
         Sidebar2.AutoButtonColor = false
-        Sidebar2.Font = Enum.Font.BuilderSansMedium
+        Sidebar2.Font = Enum.Font.GothamMedium
         Sidebar2.Text = name
         Sidebar2.TextColor3 = (CurrentTheme == "light") and TxtL or TxtD
         Sidebar2.TextSize = 15
@@ -1879,7 +1881,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
             HeaderTitle.Position = UDim2.new(0, 12, 0, 0)
             HeaderTitle.Size = UDim2.new(1, -50, 1, 0)
             HeaderTitle.BackgroundTransparency = 1
-            HeaderTitle.Font = Enum.Font.BuilderSansBold
+            HeaderTitle.Font = Enum.Font.GothamBold
             HeaderTitle.Text = title or "Groupbox"
             HeaderTitle.TextSize = 13
             HeaderTitle.TextXAlignment = Enum.TextXAlignment.Left
@@ -2086,7 +2088,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
             local ActiveLine = Instance.new("Frame")
             ActiveLine.Name = "ActiveLine"
             ActiveLine.Parent = TabboxFrame
-            ActiveLine.BackgroundColor3 = CurrentAccentColor or Color3.fromRGB(21, 103, 251)
+            ActiveLine.BackgroundColor3 = CurrentAccentColor or Color3.fromRGB(168, 85, 247)
             ActiveLine.BorderSizePixel = 0
             ActiveLine.Size = UDim2.new(0, 0, 0, 2)
             ActiveLine.Position = UDim2.new(0, 0, 0, 34)
@@ -2104,7 +2106,7 @@ function Lib:Init(ti, dosplash, visiblekey, deleteprevious)
                 TabBtn.BackgroundTransparency = 1
                 TabBtn.Size = UDim2.new(0, 0, 1, 0)
                 TabBtn.AutomaticSize = Enum.AutomaticSize.X
-                TabBtn.Font = Enum.Font.BuilderSansBold
+                TabBtn.Font = Enum.Font.GothamBold
                 TabBtn.Text = name
                 RegisterTheme(TabBtn, "TextColor3", Color3.fromRGB(60, 60, 65), Color3.fromRGB(220, 220, 230))
                 TabBtn.TextTransparency = 0.5
@@ -2231,7 +2233,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             Label.BackgroundTransparency = 1
             Label.Size = UDim2.new(1, 0, 0, 16)
             Label.Position = UDim2.new(0, 0, 0, 6)
-            Label.Font = Enum.Font.BuilderSansBold
+            Label.Font = Enum.Font.GothamBold
             Label.Text = string.upper(name or "")
             RegisterTheme(Label, "TextColor3", Color3.fromRGB(150, 150, 165), Color3.fromRGB(110, 110, 130))
             Label.TextSize = 11
@@ -2252,61 +2254,58 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             local Flag = name
             RegisteredElements[Flag] = callback
             local Button = Instance.new("TextButton")
-            if tooltip and tooltip ~= "" and Window.SetTooltip then Window:SetTooltip(Button, tooltip) end
             Button.Name = "button"
-            Button.Text = name
             Button.Parent = targetParent or Workareamain
             table.insert(Sec.ElementsList, { text = string.upper(name), gui = Button })
-            Button.Size = UDim2.new(1, 0, 0, 37)
+            Button.Size = UDim2.new(1, 0, 0, 40)
             Button.ZIndex = 20
-            Button.Font = Enum.Font.BuilderSansMedium
-            Button.TextSize = 14
-            local Uc_3 = Instance.new("UICorner")
-            Uc_3.Parent = Button
-            if Lib.ButtonStyle == "Glossy" then
-                if isDestructive then
-                    Button.TextColor3 = Color3.fromRGB(255, 59, 48)
-                    RegisterTheme(Button, "BackgroundColor3", Color3.fromRGB(229, 229, 234), Color3.fromRGB(44, 44, 46))
-                else
-                    Button.BackgroundColor3 = CurrentAccentColor
-                    Button.TextColor3 = Color3.fromRGB(255, 255, 255)
-                end
-                Button.BackgroundTransparency = 0
-                Uc_3.CornerRadius = UDim.new(1, 0)
-                local Grad2 = Instance.new("UIGradient", Button)
-                Grad2.Color = ColorSequence.new({
-                    ColorSequenceKeypoint.new(0.00, Color3.new(1, 1, 1)),
-                    ColorSequenceKeypoint.new(0.49, Color3.new(0.8, 0.8, 0.8)),
-                    ColorSequenceKeypoint.new(0.50, Color3.new(0.6, 0.6, 0.6)),
-                    ColorSequenceKeypoint.new(1.00, Color3.new(0.5, 0.5, 0.5))
-                })
-                Grad2.Rotation = 90
+            Button.Font = Enum.Font.GothamMedium
+            Button.Text = name
+            Button.TextSize = 15
+            Button.TextXAlignment = Enum.TextXAlignment.Center
+            Button.TextTruncate = Enum.TextTruncate.AtEnd
+            Button.AutoButtonColor = false
+            Button.BorderSizePixel = 0
+            local BaseColor
+            local HoverColor
+            local TextColor
+            if isDestructive then
+                BaseColor = Color3.fromRGB(190, 55, 65)
+                HoverColor = Color3.fromRGB(205, 65, 75)
+                TextColor = Color3.fromRGB(255, 255, 255)
             else
-                if isDestructive then
-                    Button.TextColor3 = Color3.fromRGB(255, 59, 48)
-                    RegisterTheme(Button, "BackgroundColor3", Color3.fromRGB(229, 229, 234), Color3.fromRGB(44, 44, 46))
-                else
-                    Button.BackgroundColor3 = CurrentAccentColor
-                    Button.TextColor3 = Color3.fromRGB(255, 255, 255)
-                end
-                Button.BackgroundTransparency = 0
-                Uc_3.CornerRadius = UDim.new(1, 0)
+                BaseColor = CurrentTheme == "light" and Color3.fromRGB(245, 245, 250) or Color3.fromRGB(30, 30, 40)
+                HoverColor = CurrentTheme == "light" and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(40, 40, 52)
+                TextColor = CurrentTheme == "light" and Color3.fromRGB(25, 25, 35) or Color3.fromRGB(240, 240, 248)
             end
+            Button.BackgroundColor3 = BaseColor
+            Button.TextColor3 = TextColor
+            local Corner = Instance.new("UICorner")
+            Corner.CornerRadius = UDim.new(0, 10)
+            Corner.Parent = Button
             local Disabled = false
+            local Hovering = false
+            local function Paint()
+                TweenService:Create(Button, TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+                    BackgroundColor3 = Hovering and HoverColor or BaseColor,
+                    BackgroundTransparency = Disabled and 0.5 or 0,
+                    TextTransparency = Disabled and 0.5 or 0
+                }):Play()
+            end
             local function SetDisabled(state)
                 Disabled = state and true or false
-                Button.BackgroundTransparency = Disabled and 0.45 or 0
-                Button.TextTransparency = Disabled and 0.45 or 0
+                Paint()
             end
-            local OgSize = UDim2.new(1, 0, 0, 37)
-            Button.MouseButton1Down:Connect(function()
-                TweenService:Create(Button, TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Size = UDim2.new(1, -6, 0, 35)}):Play()
-            end)
-            Button.MouseButton1Up:Connect(function()
-                TweenService:Create(Button, TweenInfo.new(0.1, Enum.EasingStyle.Bounce, Enum.EasingDirection.Out), {Size = OgSize}):Play()
+            if tooltip and tooltip ~= "" and Window.SetTooltip then
+                Window:SetTooltip(Button, tooltip)
+            end
+            Button.MouseEnter:Connect(function()
+                Hovering = true
+                Paint()
             end)
             Button.MouseLeave:Connect(function()
-                TweenService:Create(Button, TweenInfo.new(0.1), {Size = OgSize}):Play()
+                Hovering = false
+                Paint()
             end)
             Button.MouseButton1Click:Connect(function()
                 if Disabled then return end
@@ -2327,7 +2326,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             Label.BackgroundTransparency = 1
             Label.BorderSizePixel = 2
             Label.Size = UDim2.new(1, 0, 0, 37)
-            Label.Font = Enum.Font.BuilderSansMedium
+            Label.Font = Enum.Font.GothamMedium
             RegisterTheme(Label, "TextColor3", Color3.fromRGB(140, 140, 155), Color3.fromRGB(100, 100, 120))
             Label.TextSize = 16
             Label.TextWrapped = true
@@ -2341,7 +2340,6 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             local Toggleswitch = Instance.new("Frame")
             Toggleswitch.Name = "toggleswitch"
             Toggleswitch.Parent = targetParent or Workareamain
-            if tooltip and tooltip ~= "" and Window.SetTooltip then Window:SetTooltip(Toggleswitch, tooltip) end
             table.insert(Sec.ElementsList, { text = string.upper(name), gui = Toggleswitch })
             Toggleswitch.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
             Toggleswitch.BackgroundTransparency = 1
@@ -2351,8 +2349,8 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             Switchlabel.Name = "switchlabel"
             Switchlabel.Parent = Toggleswitch
             Switchlabel.BackgroundTransparency = 1
-            Switchlabel.Size = UDim2.new(1, -60, 1, 0)
-            Switchlabel.Font = Enum.Font.BuilderSansMedium
+            Switchlabel.Size = UDim2.new(1, -54, 1, 0)
+            Switchlabel.Font = Enum.Font.GothamMedium
             Switchlabel.Text = name
             RegisterTheme(Switchlabel, "TextColor3", Color3.fromRGB(140, 140, 155), Color3.fromRGB(160, 160, 180))
             Switchlabel.TextSize = 16
@@ -2361,30 +2359,43 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             local Frame = Instance.new("TextButton")
             Frame.Parent = Toggleswitch
             Frame.ZIndex = 20
-            Frame.Position = UDim2.new(1, -56, 0.5, -14)
-            Frame.Size = UDim2.new(0, 56, 0, 28)
+            Frame.Position = UDim2.new(1, -48, 0.5, -12)
+            Frame.Size = UDim2.new(0, 48, 0, 24)
             Frame.Text = ""
             Frame.AutoButtonColor = false
+            if tooltip and tooltip ~= "" and Window.SetTooltip then Window:SetTooltip(Frame, tooltip) end
             local Uc_4 = Instance.new("UICorner")
             Uc_4.CornerRadius = UDim.new(5, 0)
             Uc_4.Parent = Frame
+            local TrackStroke = Instance.new("UIStroke")
+            TrackStroke.Parent = Frame
+            TrackStroke.Color = CurrentAccentColor
+            TrackStroke.Thickness = 1
+            TrackStroke.Transparency = 0.9
             local TextButton = Instance.new("TextButton")
             TextButton.Parent = Frame
             TextButton.ZIndex = 21
             TextButton.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-            TextButton.Size = UDim2.new(0, 26, 0, 26)
+            TextButton.Size = UDim2.new(0, 22, 0, 22)
             TextButton.AutoButtonColor = false
             TextButton.Text = ""
             local Uc_5 = Instance.new("UICorner")
             Uc_5.CornerRadius = UDim.new(5, 0)
             Uc_5.Parent = TextButton
+            local KnobStroke = Instance.new("UIStroke")
+            KnobStroke.Parent = TextButton
+            KnobStroke.Color = Color3.fromRGB(0, 0, 0)
+            KnobStroke.Transparency = 0.86
             local function UpdateSwitchVisual()
+                local OffColor = (CurrentTheme == "light") and Color3.fromRGB(214, 214, 224) or Color3.fromRGB(52, 52, 66)
                 if Mode == false then
                     TextButton.Position = UDim2.new(0, 1, 0, 1)
-                    Frame.BackgroundColor3 = (CurrentTheme == "light") and Color3.fromRGB(216, 216, 216) or Color3.fromRGB(60, 60, 60)
+                    Frame.BackgroundColor3 = OffColor
+                    TrackStroke.Transparency = 0.9
                 else
-                    TextButton.Position = UDim2.new(0, 29, 0, 1)
+                    TextButton.Position = UDim2.new(0, 25, 0, 1)
                     Frame.BackgroundColor3 = CurrentAccentColor
+                    TrackStroke.Transparency = 0.4
                 end
             end
             UpdateSwitchVisual()
@@ -2403,12 +2414,15 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
                 if ConfigManager.Elements[Flag] then ConfigManager.Elements[Flag].Value = Mode end
                 if type(Flag) == "string" and string.find(Flag, "^Settings_") then ConfigManager:SaveUISettings() end
                 if callback then callback(Mode) end
+                local OffColor = (CurrentTheme == "light") and Color3.fromRGB(214, 214, 224) or Color3.fromRGB(52, 52, 66)
                 if Mode then
-                    TextButton:TweenPosition(UDim2.new(0, 29, 0, 1), "In", "Sine", 0.1, true)
-                    Frame.BackgroundColor3 = CurrentAccentColor
+                    TextButton:TweenPosition(UDim2.new(0, 25, 0, 1), "In", "Sine", 0.12, true)
+                    TweenService:Create(Frame, TweenInfo.new(0.16, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {BackgroundColor3 = CurrentAccentColor}):Play()
+                    TweenService:Create(TrackStroke, TweenInfo.new(0.16, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {Transparency = 0.4}):Play()
                 else
-                    TextButton:TweenPosition(UDim2.new(0, 1, 0, 1), "In", "Sine", 0.1, true)
-                    Frame.BackgroundColor3 = (CurrentTheme == "light") and Color3.fromRGB(216, 216, 216) or Color3.fromRGB(60, 60, 60)
+                    TextButton:TweenPosition(UDim2.new(0, 1, 0, 1), "In", "Sine", 0.12, true)
+                    TweenService:Create(Frame, TweenInfo.new(0.16, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {BackgroundColor3 = OffColor}):Play()
+                    TweenService:Create(TrackStroke, TweenInfo.new(0.16, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {Transparency = 0.9}):Play()
                 end
             end
             table.insert(ThemeElements, {
@@ -2431,7 +2445,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             ConfigManager.Elements[Flag] = { Value = Mode, Set = function(self, val) if Mode ~= val then Toggle() end end, SetDisabled = function(state) Disabled = state and true or false; ApplyDisabledVisual() end }
             return { SetDisabled = function(state) Disabled = state and true or false; ApplyDisabledVisual() end }
         end
-        function Sec:TextField(name, placeholder, callback, Flag, targetParent)
+        function Sec:TextField(name, placeholder, callback, Flag, targetParent, tooltip)
             table.insert(Sec.SearchableText, string.upper(name))
             Flag = Flag or name
             local Textfield = Instance.new("Frame")
@@ -2448,7 +2462,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             Textfieldlabel.BackgroundTransparency = 1
             local isGroupbox = (targetParent and targetParent.Name == "contentFrame")
             Textfieldlabel.Size = UDim2.new(1, isGroupbox and -130 or -240, 1, 0)
-            Textfieldlabel.Font = Enum.Font.BuilderSansMedium
+            Textfieldlabel.Font = Enum.Font.GothamMedium
             Textfieldlabel.Text = name
             RegisterTheme(Textfieldlabel, "TextColor3", Color3.fromRGB(140, 140, 155), Color3.fromRGB(160, 160, 180))
             Textfieldlabel.TextSize = 16
@@ -2459,6 +2473,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             RegisterTheme(Frame_2, "BackgroundColor3", Color3.fromRGB(228, 228, 238), Color3.fromRGB(32, 32, 42))
             Frame_2.Position = UDim2.new(1, isGroupbox and -123 or -233, 0.5, -17)
             Frame_2.Size = UDim2.new(0, isGroupbox and 123 or 233, 0, 34)
+            if tooltip and tooltip ~= "" and Window.SetTooltip then Window:SetTooltip(Frame_2, tooltip) end
             local Uc_6 = Instance.new("UICorner")
             Uc_6.CornerRadius = UDim.new(0, 8)
             Uc_6.Parent = Frame_2
@@ -2473,7 +2488,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             TextBox.Position = UDim2.new(0.0643776804, 0, 0, 0)
             TextBox.Size = UDim2.new(0, 203, 0, 34)
             TextBox.ClearTextOnFocus = false
-            TextBox.Font = Enum.Font.BuilderSansMedium
+            TextBox.Font = Enum.Font.GothamMedium
             TextBox.LineHeight = 1
             TextBox.TextYAlignment = Enum.TextYAlignment.Center
             TextBox.PlaceholderColor3 = Color3.fromRGB(100, 100, 120)
@@ -2495,7 +2510,6 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             Flag = Flag or name
             default = (ConfigManager.Elements[Flag] ~= nil and ConfigManager.Elements[Flag].Value ~= nil) and ConfigManager.Elements[Flag].Value or default
             local Sliderrow = Instance.new("Frame")
-            if tooltip and tooltip ~= "" and Window.SetTooltip then Window:SetTooltip(Sliderrow, tooltip) end
             Sliderrow.Name = "sliderrow"
             Sliderrow.Parent = targetParent or Workareamain
             table.insert(Sec.ElementsList, { text = string.upper(name), gui = Sliderrow })
@@ -2509,7 +2523,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             Sliderlabel.BackgroundTransparency = 1
             local isGroupbox = (targetParent and targetParent.Name == "contentFrame")
             Sliderlabel.Size = UDim2.new(1, isGroupbox and -130 or -250, 1, 0)
-            Sliderlabel.Font = Enum.Font.BuilderSansMedium
+            Sliderlabel.Font = Enum.Font.GothamMedium
             Sliderlabel.Text = name
             RegisterTheme(Sliderlabel, "TextColor3", Color3.fromRGB(140, 140, 155), Color3.fromRGB(160, 160, 180))
             Sliderlabel.TextSize = 16
@@ -2521,7 +2535,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             Valuelabel.BackgroundTransparency = 1
             Valuelabel.Position = UDim2.new(1, isGroupbox and -35 or -55, 0, 0)
             Valuelabel.Size = UDim2.new(0, isGroupbox and 35 or 55, 1, 0)
-            Valuelabel.Font = Enum.Font.BuilderSansMedium
+            Valuelabel.Font = Enum.Font.GothamMedium
             Valuelabel.Text = tostring(default)
             Valuelabel.TextColor3 = CurrentAccentColor
             Valuelabel.TextSize = 19
@@ -2558,6 +2572,9 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             local Uc_t = Instance.new("UICorner")
             Uc_t.CornerRadius = UDim.new(1, 0)
             Uc_t.Parent = Thumb
+            if tooltip and tooltip ~= "" and Window.SetTooltip then
+                Window:SetTooltip(Rail, tooltip)
+            end
             local InputTextBox = Instance.new("TextBox")
             InputTextBox.Name = "inputbox"
             InputTextBox.Parent = Rail
@@ -2565,7 +2582,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             InputTextBox.BackgroundTransparency = 0.1
             InputTextBox.Size = UDim2.new(1, 4, 1, 4)
             InputTextBox.Position = UDim2.new(0, -2, 0, -2)
-            InputTextBox.Font = Enum.Font.BuilderSansMedium
+            InputTextBox.Font = Enum.Font.GothamMedium
             InputTextBox.TextSize = 12
             InputTextBox.TextColor3 = Color3.fromRGB(30, 30, 30)
             InputTextBox.Text = ""
@@ -2701,7 +2718,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             Droplabel_top.BackgroundTransparency = 1
             local isGroupbox = (targetParent and targetParent.Name == "contentFrame")
             Droplabel_top.Size = UDim2.new(1, isGroupbox and -130 or -240, 1, 0)
-            Droplabel_top.Font = Enum.Font.BuilderSansMedium
+            Droplabel_top.Font = Enum.Font.GothamMedium
             Droplabel_top.Text = name
             RegisterTheme(Droplabel_top, "TextColor3", Color3.fromRGB(140, 140, 155), Color3.fromRGB(160, 160, 180))
             Droplabel_top.TextSize = 16
@@ -2714,12 +2731,12 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             RegisterTheme(Dropbtn, "BackgroundColor3", Color3.fromRGB(228, 228, 238), Color3.fromRGB(32, 32, 42))
             Dropbtn.Position = UDim2.new(1, isGroupbox and -123 or -233, 0.5, -17)
             Dropbtn.Size = UDim2.new(0, isGroupbox and 123 or 233, 0, 34)
-            Dropbtn.Font = Enum.Font.BuilderSans
+            Dropbtn.Font = Enum.Font.Gotham
             local Droplabel = Instance.new("TextLabel", Dropbtn)
             Droplabel.BackgroundTransparency = 1
             Droplabel.Size = UDim2.new(1, -30, 1, 0)
             Droplabel.Position = UDim2.new(0, 10, 0, 0)
-            Droplabel.Font = Enum.Font.BuilderSans
+            Droplabel.Font = Enum.Font.Gotham
             Droplabel.ZIndex = 21
             RegisterTheme(Droplabel, "TextColor3", Color3.fromRGB(15, 15, 20), Color3.fromRGB(240, 240, 245))
             Droplabel.TextSize = 14
@@ -2727,9 +2744,9 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             Droplabel.TextTruncate = Enum.TextTruncate.AtEnd
             Dropbtn.AutoButtonColor = false
             Dropbtn.Text = ""
+            if tooltip and tooltip ~= "" and Window.SetTooltip then Window:SetTooltip(Dropbtn, tooltip) end
             Droplabel.Text = (default or (options[1] or ""))
             Dropbtn.ClipsDescendants = true
-            if tooltip and tooltip ~= "" and Window.SetTooltip then Window:SetTooltip(Droprow, tooltip) end
             local Uc_db = Instance.new("UICorner")
             Uc_db.CornerRadius = UDim.new(0, 9)
             Uc_db.Parent = Dropbtn
@@ -2739,7 +2756,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             Arrow.BackgroundTransparency = 1
             Arrow.Position = UDim2.new(1, -28, 0, 0)
             Arrow.Size = UDim2.new(0, 24, 1, 0)
-            Arrow.Font = Enum.Font.BuilderSansMedium
+            Arrow.Font = Enum.Font.GothamMedium
             Arrow.Text = "v"
             Arrow.TextColor3 = Color3.fromRGB(95, 95, 95)
             Arrow.TextSize = 14
@@ -2775,8 +2792,11 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
                 Opened = false
                 Arrow.Text = "v"
                 TweenService:Create(Listframe, TweenInfo.new(0.15, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Size = UDim2.new(1, 0, 0, 0)}):Play()
-                task.wait(0.15)
-                Listframe.Visible = false
+                task.delay(0.15, function()
+                    if not Opened then
+                        Listframe.Visible = false
+                    end
+                end)
             end
             local function OpenList()
                 Opened = true
@@ -2808,7 +2828,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
                     Optbtn.BackgroundTransparency = 1
                     Optbtn.Size = UDim2.new(1, -8, 0, 30)
                     Optbtn.Position = UDim2.new(0, 4, 0, 0)
-                    Optbtn.Font = Enum.Font.BuilderSansMedium
+                    Optbtn.Font = Enum.Font.GothamMedium
                     Optbtn.Text = opt
                     RegisterTheme(Optbtn, "TextColor3", Color3.fromRGB(15, 15, 20), Color3.fromRGB(240, 240, 245))
                     Optbtn.TextSize = 14
@@ -2842,7 +2862,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
                 Optbtn.BackgroundTransparency = 1
                 Optbtn.Size = UDim2.new(1, -8, 0, 30)
                 Optbtn.Position = UDim2.new(0, 4, 0, 0)
-                Optbtn.Font = Enum.Font.BuilderSansMedium
+                Optbtn.Font = Enum.Font.GothamMedium
                 Optbtn.Text = opt
                 RegisterTheme(Optbtn, "TextColor3", Color3.fromRGB(15, 15, 20), Color3.fromRGB(240, 240, 245))
                 Optbtn.TextSize = 14
@@ -2905,13 +2925,15 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             if type(options) == 'table' then for _, o in ipairs(options) do table.insert(Sec.SearchableText, string.upper(tostring(o))) end end
             Flag = Flag or name
             defaultOptions = defaultOptions or {}
+            if ConfigManager.Elements[Flag] and type(ConfigManager.Elements[Flag].Value) == "table" then
+                defaultOptions = ConfigManager.Elements[Flag].Value
+            end
             local Droprow = Instance.new("Frame")
             Droprow.Name = "droprow"
             Droprow.Parent = targetParent or Workareamain
             local SearchStr = string.upper(name)
             if type(options) == "table" then for _, o in ipairs(options) do SearchStr = SearchStr .. " " .. string.upper(tostring(o)) end end
             table.insert(Sec.ElementsList, { text = SearchStr, gui = Droprow })
-            if tooltip and tooltip ~= "" and Window.SetTooltip then Window:SetTooltip(Droprow, tooltip) end
             Droprow.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
             Droprow.BackgroundTransparency = 1
             Droprow.BorderSizePixel = 0
@@ -2922,7 +2944,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             Droplabel_top.BackgroundTransparency = 1
             local isGroupbox = (targetParent and targetParent.Name == "contentFrame")
             Droplabel_top.Size = UDim2.new(1, isGroupbox and -130 or -240, 1, 0)
-            Droplabel_top.Font = Enum.Font.BuilderSansMedium
+            Droplabel_top.Font = Enum.Font.GothamMedium
             Droplabel_top.Text = name
             RegisterTheme(Droplabel_top, "TextColor3", Color3.fromRGB(140, 140, 155), Color3.fromRGB(160, 160, 180))
             Droplabel_top.TextSize = 16
@@ -2935,12 +2957,12 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             RegisterTheme(Dropbtn, "BackgroundColor3", Color3.fromRGB(228, 228, 238), Color3.fromRGB(32, 32, 42))
             Dropbtn.Position = UDim2.new(1, isGroupbox and -123 or -233, 0.5, -17)
             Dropbtn.Size = UDim2.new(0, isGroupbox and 123 or 233, 0, 34)
-            Dropbtn.Font = Enum.Font.BuilderSans
+            Dropbtn.Font = Enum.Font.Gotham
             local Droplabel = Instance.new("TextLabel", Dropbtn)
             Droplabel.BackgroundTransparency = 1
             Droplabel.Size = UDim2.new(1, -30, 1, 0)
             Droplabel.Position = UDim2.new(0, 10, 0, 0)
-            Droplabel.Font = Enum.Font.BuilderSans
+            Droplabel.Font = Enum.Font.Gotham
             Droplabel.ZIndex = 21
             RegisterTheme(Droplabel, "TextColor3", Color3.fromRGB(15, 15, 20), Color3.fromRGB(240, 240, 245))
             Droplabel.TextSize = 14
@@ -2948,6 +2970,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             Droplabel.TextTruncate = Enum.TextTruncate.AtEnd
             Dropbtn.AutoButtonColor = false
             Dropbtn.Text = ""
+            if tooltip and tooltip ~= "" and Window.SetTooltip then Window:SetTooltip(Dropbtn, tooltip) end
             Dropbtn.ClipsDescendants = true
             local Uc_db = Instance.new("UICorner")
             Uc_db.CornerRadius = UDim.new(0, 9)
@@ -2958,7 +2981,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             Arrow.BackgroundTransparency = 1
             Arrow.Position = UDim2.new(1, -28, 0, 0)
             Arrow.Size = UDim2.new(0, 24, 1, 0)
-            Arrow.Font = Enum.Font.BuilderSansMedium
+            Arrow.Font = Enum.Font.GothamMedium
             Arrow.Text = "v"
             Arrow.TextColor3 = Color3.fromRGB(95, 95, 95)
             Arrow.TextSize = 14
@@ -3007,8 +3030,11 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
                 Opened = false
                 Arrow.Text = "v"
                 TweenService:Create(Listframe, TweenInfo.new(0.15, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Size = UDim2.new(1, 0, 0, 0)}):Play()
-                task.wait(0.15)
-                Listframe.Visible = false
+                task.delay(0.15, function()
+                    if not Opened then
+                        Listframe.Visible = false
+                    end
+                end)
             end
             local function OpenList()
                 Opened = true
@@ -3039,7 +3065,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
                     Optbtn.BackgroundTransparency = IsSelected(opt) and 0 or 1
                     Optbtn.Size = UDim2.new(1, -8, 0, 30)
                     Optbtn.Position = UDim2.new(0, 4, 0, 0)
-                    Optbtn.Font = Enum.Font.BuilderSansMedium
+                    Optbtn.Font = Enum.Font.GothamMedium
                     Optbtn.Text = opt
                     if IsSelected(opt) then
                         Optbtn.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -3134,7 +3160,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             Cplabel.Parent = Cprow
             Cplabel.BackgroundTransparency = 1
             Cplabel.Size = UDim2.new(1, -80, 1, 0)
-            Cplabel.Font = Enum.Font.BuilderSansMedium
+            Cplabel.Font = Enum.Font.GothamMedium
             Cplabel.Text = name
             RegisterTheme(Cplabel, "TextColor3", Color3.fromRGB(140, 140, 155), Color3.fromRGB(160, 160, 180))
             Cplabel.TextSize = 16
@@ -3228,7 +3254,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             Hexlabel.BackgroundTransparency = 1
             Hexlabel.Position = UDim2.new(0, 244, 0, 8)
             Hexlabel.Size = UDim2.new(0, 60, 0, 20)
-            Hexlabel.Font = Enum.Font.BuilderSans
+            Hexlabel.Font = Enum.Font.Gotham
             Hexlabel.Text = "Hex"
             RegisterTheme(Hexlabel, "TextColor3", Color3.fromRGB(95, 95, 95), Color3.fromRGB(200, 200, 200))
             Hexlabel.TextSize = 16
@@ -3240,7 +3266,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             RegisterTheme(Hexbox, "BackgroundColor3", Color3.fromRGB(240, 240, 240), Color3.fromRGB(45, 45, 45))
             Hexbox.Position = UDim2.new(0, 244, 0, 28)
             Hexbox.Size = UDim2.new(0, 156, 0, 28)
-            Hexbox.Font = Enum.Font.BuilderSans
+            Hexbox.Font = Enum.Font.Gotham
             Hexbox.Text = "#" .. CurrentColor:ToHex()
             RegisterTheme(Hexbox, "TextColor3", Color3.fromRGB(12, 12, 12), Color3.fromRGB(240, 240, 240))
             Hexbox.TextSize = 16
@@ -3350,7 +3376,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             Kblabel.Parent = Kbrow
             Kblabel.BackgroundTransparency = 1
             Kblabel.Size = UDim2.new(1, -80, 1, 0)
-            Kblabel.Font = Enum.Font.BuilderSansMedium
+            Kblabel.Font = Enum.Font.GothamMedium
             Kblabel.Text = name
             RegisterTheme(Kblabel, "TextColor3", Color3.fromRGB(140, 140, 155), Color3.fromRGB(160, 160, 180))
             Kblabel.TextSize = 16
@@ -3362,7 +3388,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             RegisterTheme(Kbbtn, "BackgroundColor3", Color3.fromRGB(235, 235, 245), Color3.fromRGB(50, 50, 60))
             Kbbtn.Position = UDim2.new(1, -70, 0.5, -17)
             Kbbtn.Size = UDim2.new(0, 70, 0, 34)
-            Kbbtn.Font = Enum.Font.BuilderSansBold
+            Kbbtn.Font = Enum.Font.GothamBold
             RegisterTheme(Kbbtn, "TextColor3", Color3.fromRGB(90, 90, 100), Color3.fromRGB(200, 200, 210))
             Kbbtn.TextSize = 14
             Kbbtn.AutoButtonColor = false
@@ -3435,7 +3461,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             Para.BackgroundTransparency = 1
             Para.BorderSizePixel = 0
             Para.Size = UDim2.new(1, 0, 0, 56)
-            Para.Font = Enum.Font.BuilderSans
+            Para.Font = Enum.Font.Gotham
             Para.Text = ""
             Para.TextColor3 = Color3.fromRGB(95, 95, 95)
             Para.TextSize = 21
@@ -3445,7 +3471,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             Ptitle.BackgroundTransparency = 1
             Ptitle.Size = UDim2.new(1, 0, 0, 24)
             Ptitle.Position = UDim2.new(0, 0, 0, 0)
-            Ptitle.Font = Enum.Font.BuilderSansMedium
+            Ptitle.Font = Enum.Font.GothamMedium
             Ptitle.Text = Title
             RegisterTheme(Ptitle, "TextColor3", Color3.fromRGB(0, 0, 0), Color3.fromRGB(255, 255, 255))
             Ptitle.TextSize = 21
@@ -3457,7 +3483,7 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
             Pcontent.BackgroundTransparency = 1
             Pcontent.Size = UDim2.new(1, 0, 0, 28)
             Pcontent.Position = UDim2.new(0, 0, 0, 24)
-            Pcontent.Font = Enum.Font.BuilderSans
+            Pcontent.Font = Enum.Font.Gotham
             Pcontent.Text = Content
             RegisterTheme(Pcontent, "TextColor3", Color3.fromRGB(100, 100, 120), Color3.fromRGB(140, 140, 155))
             Pcontent.TextSize = 14
@@ -3597,7 +3623,23 @@ function Sec:AddLeftTabbox() return Sec:Tabbox("left") end
                 end
             end
         end
-        CustomGroup:ColorPicker("Accent Color", ConfigManager.AccentColor or Color3.fromRGB(21, 103, 251), function(c)
+        function Window:SetAccent(c)
+            if type(c) ~= "userdata" then return end
+            ConfigManager.AccentColor = c
+            ApplyAccent(c)
+            ConfigManager:SaveUISettings()
+        end
+        function Window:SetElement(Flag, Value)
+            local Element = ConfigManager.Elements[Flag]
+            if not Element then return false end
+            if Element.Set then
+                local Ok = pcall(Element.Set, Element, Value)
+                return Ok
+            end
+            Element.Value = Value
+            return true
+        end
+        CustomGroup:ColorPicker("Accent Color", ConfigManager.AccentColor or Color3.fromRGB(168, 85, 247), function(c)
             ConfigManager.AccentColor = c
             ConfigManager:SaveUISettings()
             ApplyAccent(c)
@@ -3710,7 +3752,7 @@ local KeybindSec = nil
                 NameLabel.BackgroundTransparency = 1
                 NameLabel.Position = UDim2.new(0, IsToggle and 45 or 15, 0, 0)
                 NameLabel.Size = UDim2.new(0.5, IsToggle and -45 or -15, 1, 0)
-                NameLabel.Font = Enum.Font.BuilderSans
+                NameLabel.Font = Enum.Font.Gotham
                 NameLabel.Text = bindInfo.Name
                 NameLabel.TextColor3 = (CurrentTheme == "light") and Color3.fromRGB(100, 100, 100) or Color3.fromRGB(140, 140, 155)
                 NameLabel.TextSize = 13
@@ -3720,7 +3762,7 @@ local KeybindSec = nil
                 KeyLabel.BackgroundTransparency = 1
                 KeyLabel.Position = UDim2.new(0.5, 0, 0, 0)
                 KeyLabel.Size = UDim2.new(0.5, -15, 1, 0)
-                KeyLabel.Font = Enum.Font.BuilderSansBold
+                KeyLabel.Font = Enum.Font.GothamBold
                 KeyLabel.Text = "[" .. bindInfo.Key .. "]"
                 KeyLabel.TextColor3 = CurrentAccentColor
                 KeyLabel.TextSize = 13
@@ -3778,7 +3820,7 @@ local KeybindSec = nil
                 Kblabel.BackgroundTransparency = 1
                 Kblabel.Position = UDim2.new(0, 66, 0, 0)
                 Kblabel.Size = UDim2.new(1, -170, 1, 0)
-                Kblabel.Font = Enum.Font.BuilderSansMedium
+                Kblabel.Font = Enum.Font.GothamMedium
                 Kblabel.Text = bindInfo.Name
                 RegisterTheme(Kblabel, "TextColor3", Color3.fromRGB(140, 140, 155), Color3.fromRGB(160, 160, 180))
                 Kblabel.TextSize = 16
@@ -3788,7 +3830,7 @@ local KeybindSec = nil
                 RebindBtn.ZIndex = 20
                 RebindBtn.Position = UDim2.new(1, -95, 0.5, -14)
                 RebindBtn.Size = UDim2.new(0, 60, 0, 28)
-                RebindBtn.Font = Enum.Font.BuilderSansMedium
+                RebindBtn.Font = Enum.Font.GothamMedium
                 RebindBtn.Text = "[" .. bindInfo.Key .. "]"
                 RegisterTheme(RebindBtn, "BackgroundColor3", Color3.fromRGB(228, 228, 238), Color3.fromRGB(32, 32, 42))
                 RegisterTheme(RebindBtn, "TextColor3", Color3.fromRGB(140, 140, 155), Color3.fromRGB(200, 200, 200))
@@ -3804,7 +3846,7 @@ local KeybindSec = nil
                 DelBtn.ZIndex = 20
                 DelBtn.Position = UDim2.new(1, -30, 0.5, -14)
                 DelBtn.Size = UDim2.new(0, 28, 0, 28)
-                DelBtn.Font = Enum.Font.BuilderSansMedium
+                DelBtn.Font = Enum.Font.GothamMedium
                 DelBtn.Text = "🗑️"
                 RegisterTheme(DelBtn, "BackgroundColor3", Color3.fromRGB(255, 100, 100), Color3.fromRGB(180, 50, 50))
                 DelBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -4019,23 +4061,29 @@ local KeybindSec = nil
         end)
     end
 
-    -- Tooltip system (cursor-following, like Obsidian)
     do
+        local ExistingTooltip = (gethui and gethui() or game:GetService("CoreGui")):FindFirstChild("LotusTooltip")
+        if ExistingTooltip then
+            ExistingTooltip:Destroy()
+        end
         local TooltipGui = Instance.new("ScreenGui")
-        TooltipGui.Name = "TooltipGui"
+        TooltipGui.Name = "LotusTooltip"
         TooltipGui.IgnoreGuiInset = true
         TooltipGui.DisplayOrder = 99999
         TooltipGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+        TooltipGui.ResetOnSpawn = false
         if gethui then TooltipGui.Parent = gethui() else TooltipGui.Parent = game:GetService("CoreGui") end
 
         local TooltipFrame = Instance.new("Frame")
         TooltipFrame.Name = "Tooltip"
         TooltipFrame.Parent = TooltipGui
-        TooltipFrame.Size = UDim2.new(0, 0, 0, 0)
+        TooltipFrame.AnchorPoint = Vector2.new(0, 0)
+        TooltipFrame.Size = UDim2.fromOffset(0, 0)
         TooltipFrame.Visible = false
         TooltipFrame.ZIndex = 99999
-        RegisterTheme(TooltipFrame, "BackgroundColor3", Color3.fromRGB(255, 255, 255), Color3.fromRGB(30, 30, 38))
-        TooltipFrame.BackgroundTransparency = 0.08
+        TooltipFrame.ClipsDescendants = false
+        RegisterTheme(TooltipFrame, "BackgroundColor3", Color3.fromRGB(255, 255, 255), Color3.fromRGB(22, 22, 29))
+        TooltipFrame.BackgroundTransparency = 0.04
 
         local TooltipCorner = Instance.new("UICorner")
         TooltipCorner.CornerRadius = UDim.new(0, 8)
@@ -4043,98 +4091,194 @@ local KeybindSec = nil
 
         local TooltipStroke = Instance.new("UIStroke")
         TooltipStroke.Parent = TooltipFrame
-        TooltipStroke.Transparency = 0.7
+        TooltipStroke.Transparency = 0.6
         TooltipStroke.Thickness = 1
-        RegisterTheme(TooltipStroke, "Color", Color3.fromRGB(220, 220, 220), Color3.fromRGB(50, 50, 50))
-
-        local TooltipPadding = Instance.new("UIPadding")
-        TooltipPadding.PaddingLeft = UDim.new(0, 10)
-        TooltipPadding.PaddingRight = UDim.new(0, 10)
-        TooltipPadding.PaddingTop = UDim.new(0, 6)
-        TooltipPadding.PaddingBottom = UDim.new(0, 6)
-        TooltipPadding.Parent = TooltipFrame
+        RegisterTheme(TooltipStroke, "Color", Color3.fromRGB(205, 205, 215), Color3.fromRGB(75, 75, 95))
 
         local TooltipText = Instance.new("TextLabel")
         TooltipText.Name = "TooltipText"
         TooltipText.Parent = TooltipFrame
-        TooltipText.Size = UDim2.new(0, 0, 0, 0)
+        TooltipText.Position = UDim2.fromOffset(10, 7)
+        TooltipText.Size = UDim2.fromOffset(0, 0)
         TooltipText.BackgroundTransparency = 1
-        TooltipText.Font = Enum.Font.BuilderSansMedium
-        TooltipText.TextSize = 13
+        TooltipText.Font = Enum.Font.GothamMedium
+        TooltipText.TextSize = 12
         TooltipText.TextWrapped = true
         TooltipText.TextXAlignment = Enum.TextXAlignment.Left
-        RegisterTheme(TooltipText, "TextColor3", Color3.fromRGB(100, 100, 100), Color3.fromRGB(170, 170, 185))
+        TooltipText.TextYAlignment = Enum.TextYAlignment.Top
+        TooltipText.LineHeight = 1.15
+        TooltipText.ZIndex = 100001
+        RegisterTheme(TooltipText, "TextColor3", Color3.fromRGB(80, 80, 90), Color3.fromRGB(236, 236, 245))
 
         local TooltipRegistry = {}
+        local TooltipToken = 0
+        local TooltipVisible = false
+        local TooltipWidth = 0
+        local TooltipHeight = 0
 
-        local function MouseIsOverGui(gui)
-            if not gui or not gui.Parent then return false end
-            local ok, result = pcall(function()
-                local absPos = gui.AbsolutePosition
-                local absSize = gui.AbsoluteSize
-                local Mouse = UserInputService:GetMouseLocation()
-                return Mouse.X >= absPos.X and Mouse.X <= absPos.X + absSize.X
-                    and Mouse.Y >= absPos.Y and Mouse.Y <= absPos.Y + absSize.Y
-            end)
-            return ok and result
+        local function IsGuiVisible(Gui)
+            local Node = Gui
+            while Node and Node ~= TooltipGui do
+                if Node:IsA("GuiObject") and not Node.Visible then
+                    return false
+                end
+                if Node:IsA("ScreenGui") and not Node.Enabled then
+                    return false
+                end
+                Node = Node.Parent
+            end
+            return true
         end
 
-        function Window:ShowTooltip(text)
-            if not text or text == "" then return end
-            TooltipText.Text = text
-            local TextBounds = TextService:GetTextSize(text, 13, Enum.Font.BuilderSansMedium, Vector2.new(320, 10000))
-            TooltipText.Size = UDim2.new(0, TextBounds.X, 0, TextBounds.Y)
-            TooltipFrame.Size = UDim2.new(0, TextBounds.X + 20, 0, TextBounds.Y + 12)
-            TooltipFrame.BackgroundTransparency = 0.08
-            TooltipText.TextTransparency = 0
+        local function MouseIsOverGui(Gui)
+            if not Gui or not Gui.Parent or not IsGuiVisible(Gui) then return false end
+            local Ok, Result = pcall(function()
+                local AbsolutePosition = Gui.AbsolutePosition
+                local AbsoluteSize = Gui.AbsoluteSize
+                if AbsoluteSize.X <= 0 or AbsoluteSize.Y <= 0 then
+                    return false
+                end
+                local Mouse = UserInputService:GetMouseLocation()
+                return Mouse.X >= AbsolutePosition.X and Mouse.X <= AbsolutePosition.X + AbsoluteSize.X
+                    and Mouse.Y >= AbsolutePosition.Y and Mouse.Y <= AbsolutePosition.Y + AbsoluteSize.Y
+            end)
+            return Ok and Result
+        end
+
+        local function PositionTooltip()
+            local Mouse = UserInputService:GetMouseLocation()
+            local Viewport = workspace.CurrentCamera.ViewportSize
+            local X = Mouse.X + 14
+            local Y = Mouse.Y + 16
+            if X + TooltipWidth > Viewport.X - 8 then
+                X = Mouse.X - TooltipWidth - 10
+            end
+            if Y + TooltipHeight > Viewport.Y - 8 then
+                Y = Mouse.Y - TooltipHeight - 10
+            end
+            X = math.clamp(X, 8, math.max(8, Viewport.X - TooltipWidth - 8))
+            Y = math.clamp(Y, 8, math.max(8, Viewport.Y - TooltipHeight - 8))
+            TooltipFrame.Position = UDim2.fromOffset(X, Y)
+        end
+
+        local function HideTooltip()
+            TooltipToken = TooltipToken + 1
+            local Token = TooltipToken
+            TooltipVisible = false
+            TweenService:Create(TooltipFrame, TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+                BackgroundTransparency = 1
+            }):Play()
+            TweenService:Create(TooltipText, TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+                TextTransparency = 1
+            }):Play()
+            TweenService:Create(TooltipStroke, TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+                Transparency = 1
+            }):Play()
+            task.delay(0.12, function()
+                if Token == TooltipToken then
+                    TooltipFrame.Visible = false
+                end
+            end)
+        end
+
+        local function ShowTooltip(Text, Gui)
+            if not Text or Text == "" then return end
+            TooltipToken = TooltipToken + 1
+            local TextBounds = TextService:GetTextSize(Text, 12, Enum.Font.GothamMedium, Vector2.new(240, 10000))
+            TooltipWidth = math.max(80, TextBounds.X + 24)
+            TooltipHeight = TextBounds.Y + 18
+            TooltipText.Text = Text
+            TooltipText.Size = UDim2.fromOffset(TextBounds.X + 4, TextBounds.Y + 4)
+            TooltipFrame.Size = UDim2.fromOffset(TooltipWidth, TooltipHeight)
             TooltipFrame.Visible = true
+            TooltipFrame.BackgroundTransparency = 1
+            TooltipText.TextTransparency = 1
+            TooltipStroke.Transparency = 1
+            TooltipVisible = true
+            PositionTooltip()
+            TweenService:Create(TooltipFrame, TweenInfo.new(0.14, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+                BackgroundTransparency = 0.05
+            }):Play()
+            TweenService:Create(TooltipText, TweenInfo.new(0.14, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+                TextTransparency = 0
+            }):Play()
+            TweenService:Create(TooltipStroke, TweenInfo.new(0.14, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+                Transparency = 0.6
+            }):Play()
+        end
+
+        function Window:ShowTooltip(Text, Gui)
+            ShowTooltip(Text, Gui)
         end
 
         function Window:HideTooltip()
-            TooltipFrame.Visible = false
+            HideTooltip()
         end
 
-        local CurrentHoverTooltip = nil
+        local CurrentEntry = nil
+        local HoverStarted = 0
+        local LostAt = 0
+        local TooltipDelay = 0.22
+        local HideGrace = 0.12
+
         RunService.RenderStepped:Connect(function()
-            local Mouse = UserInputService:GetMouseLocation()
-            local ViewportSize = workspace.CurrentCamera.ViewportSize
-            local found = false
-            for i = #TooltipRegistry, 1, -1 do
-                local entry = TooltipRegistry[i]
-                if entry and entry.gui and entry.gui.Parent then
-                    if MouseIsOverGui(entry.gui) then
-                        if CurrentHoverTooltip ~= entry.gui then
-                            CurrentHoverTooltip = entry.gui
-                            Window:ShowTooltip(entry.text)
-                        end
-                        found = true
+            local Found = nil
+            for Index = #TooltipRegistry, 1, -1 do
+                local Entry = TooltipRegistry[Index]
+                if Entry and Entry.Gui and Entry.Gui.Parent then
+                    if MouseIsOverGui(Entry.Gui) then
+                        Found = Entry
                         break
                     end
                 else
-                    table.remove(TooltipRegistry, i)
+                    table.remove(TooltipRegistry, Index)
                 end
             end
-            if not found and CurrentHoverTooltip then
-                Window:HideTooltip()
-                CurrentHoverTooltip = nil
+            if Found ~= CurrentEntry then
+                if Found and CurrentEntry and Found.Text == CurrentEntry.Text then
+                    CurrentEntry = Found
+                    LostAt = 0
+                elseif Found == nil and CurrentEntry ~= nil then
+                    if LostAt == 0 then
+                        LostAt = os.clock()
+                    end
+                    if os.clock() - LostAt >= HideGrace then
+                        CurrentEntry = nil
+                        LostAt = 0
+                        HideTooltip()
+                    end
+                else
+                    CurrentEntry = Found
+                    HoverStarted = os.clock()
+                    LostAt = 0
+                    HideTooltip()
+                end
+            else
+                LostAt = 0
             end
-            if TooltipFrame.Visible then
-                local X = Mouse.X + 14
-                local Y = Mouse.Y + 14
-                local tooltipSize = TooltipFrame.AbsoluteSize
-                if X + tooltipSize.X > ViewportSize.X - 8 then
-                    X = Mouse.X - tooltipSize.X - 8
+            if CurrentEntry and os.clock() - HoverStarted >= TooltipDelay then
+                if not TooltipVisible or TooltipText.Text ~= CurrentEntry.Text then
+                    ShowTooltip(CurrentEntry.Text, CurrentEntry.Gui)
                 end
-                if Y + tooltipSize.Y > ViewportSize.Y - 8 then
-                    Y = Mouse.Y - tooltipSize.Y - 8
-                end
-                TooltipFrame.Position = UDim2.new(0, X, 0, Y)
+                PositionTooltip()
             end
         end)
 
-        function Window:SetTooltip(gui, text)
-            if not text or text == "" then return end
-            table.insert(TooltipRegistry, {gui = gui, text = text})
+        function Window:SetTooltip(Gui, Text)
+            if not Gui or not Text or Text == "" then return end
+            for Index = #TooltipRegistry, 1, -1 do
+                if TooltipRegistry[Index].Gui == Gui then
+                    table.remove(TooltipRegistry, Index)
+                end
+            end
+            table.insert(TooltipRegistry, { Gui = Gui, Text = Text })
+        end
+        function Window:GetTooltipTargets()
+            local Result = {}
+            for _, Entry in ipairs(TooltipRegistry) do
+                table.insert(Result, { Gui = Entry.Gui, Text = Entry.Text })
+            end
+            return Result
         end
     end
 
