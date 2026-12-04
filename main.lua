@@ -4062,167 +4062,228 @@ local KeybindSec = nil
     end
 
     do
-        local ExistingTooltip = (gethui and gethui() or game:GetService("CoreGui")):FindFirstChild("LotusTooltip")
-        if ExistingTooltip then
-            ExistingTooltip:Destroy()
-        end
+        local GuiService = game:GetService("GuiService")
+        local HostParent = (gethui and gethui()) or game:GetService("CoreGui")
+        local ExistingTooltip = HostParent:FindFirstChild("LotusTooltip")
+        if ExistingTooltip then ExistingTooltip:Destroy() end
+
         local TooltipGui = Instance.new("ScreenGui")
         TooltipGui.Name = "LotusTooltip"
         TooltipGui.IgnoreGuiInset = true
-        TooltipGui.DisplayOrder = 99999
+        TooltipGui.DisplayOrder = 2147483647
         TooltipGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
         TooltipGui.ResetOnSpawn = false
-        if gethui then TooltipGui.Parent = gethui() else TooltipGui.Parent = game:GetService("CoreGui") end
+        TooltipGui.Parent = HostParent
+
+        local TooltipHolder = Instance.new("Frame")
+        TooltipHolder.Name = "Holder"
+        TooltipHolder.Parent = TooltipGui
+        TooltipHolder.AnchorPoint = Vector2.new(0, 0)
+        TooltipHolder.Size = UDim2.fromOffset(0, 0)
+        TooltipHolder.BackgroundTransparency = 1
+        TooltipHolder.Visible = false
+        TooltipHolder.ZIndex = 2000000000
+        TooltipHolder.ClipsDescendants = false
 
         local TooltipFrame = Instance.new("Frame")
         TooltipFrame.Name = "Tooltip"
-        TooltipFrame.Parent = TooltipGui
-        TooltipFrame.AnchorPoint = Vector2.new(0, 0)
-        TooltipFrame.Size = UDim2.fromOffset(0, 0)
-        TooltipFrame.Visible = false
-        TooltipFrame.ZIndex = 99999
+        TooltipFrame.Parent = TooltipHolder
+        TooltipFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+        TooltipFrame.Position = UDim2.fromScale(0.5, 0.5)
+        TooltipFrame.Size = UDim2.fromScale(1, 1)
+        TooltipFrame.BorderSizePixel = 0
+        TooltipFrame.BackgroundTransparency = 1
+        TooltipFrame.ZIndex = 2000000000
         TooltipFrame.ClipsDescendants = false
-        RegisterTheme(TooltipFrame, "BackgroundColor3", Color3.fromRGB(255, 255, 255), Color3.fromRGB(22, 22, 29))
-        TooltipFrame.BackgroundTransparency = 0.04
+        RegisterTheme(TooltipFrame, "BackgroundColor3", Color3.fromRGB(252, 252, 255), Color3.fromRGB(20, 20, 26))
+
+        local TooltipScale = Instance.new("UIScale")
+        TooltipScale.Scale = 0.9
+        TooltipScale.Parent = TooltipFrame
 
         local TooltipCorner = Instance.new("UICorner")
-        TooltipCorner.CornerRadius = UDim.new(0, 8)
+        TooltipCorner.CornerRadius = UDim.new(0, 9)
         TooltipCorner.Parent = TooltipFrame
 
         local TooltipStroke = Instance.new("UIStroke")
         TooltipStroke.Parent = TooltipFrame
-        TooltipStroke.Transparency = 0.6
+        TooltipStroke.Transparency = 1
         TooltipStroke.Thickness = 1
-        RegisterTheme(TooltipStroke, "Color", Color3.fromRGB(205, 205, 215), Color3.fromRGB(75, 75, 95))
+        TooltipStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+        RegisterTheme(TooltipStroke, "Color", Color3.fromRGB(210, 210, 220), Color3.fromRGB(70, 70, 86))
+
+        local TooltipGradient = Instance.new("UIGradient")
+        TooltipGradient.Rotation = 90
+        TooltipGradient.Transparency = NumberSequence.new({
+            NumberSequenceKeypoint.new(0, 0),
+            NumberSequenceKeypoint.new(1, 0.12),
+        })
+        TooltipGradient.Parent = TooltipFrame
+
+        local TooltipShadow = Instance.new("ImageLabel")
+        TooltipShadow.Name = "Shadow"
+        TooltipShadow.Parent = TooltipFrame
+        TooltipShadow.AnchorPoint = Vector2.new(0.5, 0.5)
+        TooltipShadow.Position = UDim2.fromScale(0.5, 0.52)
+        TooltipShadow.Size = UDim2.new(1, 28, 1, 28)
+        TooltipShadow.BackgroundTransparency = 1
+        TooltipShadow.Image = "rbxassetid://5028857084"
+        TooltipShadow.ImageColor3 = Color3.fromRGB(0, 0, 0)
+        TooltipShadow.ImageTransparency = 1
+        TooltipShadow.ScaleType = Enum.ScaleType.Slice
+        TooltipShadow.SliceCenter = Rect.new(24, 24, 276, 276)
+        TooltipShadow.ZIndex = 1999999999
 
         local TooltipText = Instance.new("TextLabel")
         TooltipText.Name = "TooltipText"
         TooltipText.Parent = TooltipFrame
-        TooltipText.Position = UDim2.fromOffset(10, 7)
+        TooltipText.AnchorPoint = Vector2.new(0, 0)
+        TooltipText.Position = UDim2.fromOffset(11, 7)
         TooltipText.Size = UDim2.fromOffset(0, 0)
         TooltipText.BackgroundTransparency = 1
         TooltipText.Font = Enum.Font.GothamMedium
         TooltipText.TextSize = 12
         TooltipText.TextWrapped = true
+        TooltipText.TextTransparency = 1
         TooltipText.TextXAlignment = Enum.TextXAlignment.Left
         TooltipText.TextYAlignment = Enum.TextYAlignment.Top
         TooltipText.LineHeight = 1.15
-        TooltipText.ZIndex = 100001
-        RegisterTheme(TooltipText, "TextColor3", Color3.fromRGB(80, 80, 90), Color3.fromRGB(236, 236, 245))
+        TooltipText.ZIndex = 2000000001
+        RegisterTheme(TooltipText, "TextColor3", Color3.fromRGB(70, 70, 82), Color3.fromRGB(238, 238, 248))
 
         local TooltipRegistry = {}
+        local RegistryByGui = {}
         local TooltipToken = 0
         local TooltipVisible = false
         local TooltipWidth = 0
         local TooltipHeight = 0
+        local TooltipDelay = 0.2
+        local HideGrace = 0.08
+        local CurrentEntry = nil
+        local HoverStarted = 0
+        local LostAt = 0
+        local HideTweenInfo = TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+        local ShowTweenInfo = TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+        local MoveTweenInfo = TweenInfo.new(0.14, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+        local ActiveMoveTween = nil
+
+        local function AncestorIgnoresInset(Gui)
+            local Node = Gui
+            while Node and Node ~= game do
+                if Node:IsA("ScreenGui") then
+                    return Node.IgnoreGuiInset == true
+                end
+                Node = Node.Parent
+            end
+            return false
+        end
 
         local function IsGuiVisible(Gui)
             local Node = Gui
             while Node and Node ~= TooltipGui do
-                if Node:IsA("GuiObject") and not Node.Visible then
-                    return false
-                end
-                if Node:IsA("ScreenGui") and not Node.Enabled then
-                    return false
-                end
+                if Node:IsA("GuiObject") and not Node.Visible then return false end
+                if Node:IsA("ScreenGui") and not Node.Enabled then return false end
                 Node = Node.Parent
             end
             return true
         end
 
-        local function MouseIsOverGui(Gui)
-            if not Gui or not Gui.Parent or not IsGuiVisible(Gui) then return false end
-            local Ok, Result = pcall(function()
-                local AbsolutePosition = Gui.AbsolutePosition
-                local AbsoluteSize = Gui.AbsoluteSize
-                if AbsoluteSize.X <= 0 or AbsoluteSize.Y <= 0 then
-                    return false
-                end
-                local Mouse = UserInputService:GetMouseLocation()
-                return Mouse.X >= AbsolutePosition.X and Mouse.X <= AbsolutePosition.X + AbsoluteSize.X
-                    and Mouse.Y >= AbsolutePosition.Y and Mouse.Y <= AbsolutePosition.Y + AbsoluteSize.Y
-            end)
-            return Ok and Result
+        local function GetMousePixel()
+            local Raw = UserInputService:GetMouseLocation()
+            return Vector2.new(Raw.X, Raw.Y)
         end
 
-        local function PositionTooltip()
-            local Mouse = UserInputService:GetMouseLocation()
-            local Viewport = workspace.CurrentCamera.ViewportSize
-            local X = Mouse.X + 14
-            local Y = Mouse.Y + 16
-            if X + TooltipWidth > Viewport.X - 8 then
-                X = Mouse.X - TooltipWidth - 10
+        local function MousePointForGui(Gui)
+            local Mouse = GetMousePixel()
+            if AncestorIgnoresInset(Gui) then
+                local Inset = GuiService:GetGuiInset()
+                return Vector2.new(Mouse.X + Inset.X, Mouse.Y + Inset.Y)
             end
-            if Y + TooltipHeight > Viewport.Y - 8 then
-                Y = Mouse.Y - TooltipHeight - 10
-            end
-            X = math.clamp(X, 8, math.max(8, Viewport.X - TooltipWidth - 8))
-            Y = math.clamp(Y, 8, math.max(8, Viewport.Y - TooltipHeight - 8))
-            TooltipFrame.Position = UDim2.fromOffset(X, Y)
+            return Mouse
+        end
+
+        local function MouseIsOverGui(Gui)
+            if not Gui or not Gui.Parent or not IsGuiVisible(Gui) then return false end
+            local Position = Gui.AbsolutePosition
+            local SizePx = Gui.AbsoluteSize
+            if SizePx.X <= 0 or SizePx.Y <= 0 then return false end
+            local Mouse = MousePointForGui(Gui)
+            return Mouse.X >= Position.X and Mouse.X <= Position.X + SizePx.X
+                and Mouse.Y >= Position.Y and Mouse.Y <= Position.Y + SizePx.Y
+        end
+
+        local function ResolvePlacement(Width, Height)
+            local Mouse = GetMousePixel()
+            local Viewport = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1920, 1080)
+            local X = Mouse.X + 16
+            local Y = Mouse.Y + 20
+            if X + Width > Viewport.X - 8 then X = Mouse.X - Width - 12 end
+            if Y + Height > Viewport.Y - 8 then Y = Mouse.Y - Height - 12 end
+            X = math.clamp(X, 8, math.max(8, Viewport.X - Width - 8))
+            Y = math.clamp(Y, 8, math.max(8, Viewport.Y - Height - 8))
+            return X, Y
+        end
+
+        local function SnapPlacement()
+            local X, Y = ResolvePlacement(TooltipWidth, TooltipHeight)
+            TooltipHolder.Position = UDim2.fromOffset(X, Y)
+        end
+
+        local function GlidePlacement()
+            local X, Y = ResolvePlacement(TooltipWidth, TooltipHeight)
+            if ActiveMoveTween then ActiveMoveTween:Cancel() end
+            ActiveMoveTween = TweenService:Create(TooltipHolder, MoveTweenInfo, {
+                Position = UDim2.fromOffset(X, Y)
+            })
+            ActiveMoveTween:Play()
         end
 
         local function HideTooltip()
+            if not TooltipVisible and not TooltipHolder.Visible then return end
             TooltipToken = TooltipToken + 1
             local Token = TooltipToken
             TooltipVisible = false
-            TweenService:Create(TooltipFrame, TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-                BackgroundTransparency = 1
-            }):Play()
-            TweenService:Create(TooltipText, TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-                TextTransparency = 1
-            }):Play()
-            TweenService:Create(TooltipStroke, TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-                Transparency = 1
-            }):Play()
+            TweenService:Create(TooltipFrame, HideTweenInfo, { BackgroundTransparency = 1 }):Play()
+            TweenService:Create(TooltipText, HideTweenInfo, { TextTransparency = 1 }):Play()
+            TweenService:Create(TooltipStroke, HideTweenInfo, { Transparency = 1 }):Play()
+            TweenService:Create(TooltipShadow, HideTweenInfo, { ImageTransparency = 1 }):Play()
+            TweenService:Create(TooltipScale, HideTweenInfo, { Scale = 0.92 }):Play()
             task.delay(0.12, function()
                 if Token == TooltipToken then
-                    TooltipFrame.Visible = false
+                    TooltipHolder.Visible = false
                 end
             end)
         end
 
-        local function ShowTooltip(Text, Gui)
+        local function ShowTooltip(Text)
             if not Text or Text == "" then return end
             TooltipToken = TooltipToken + 1
-            local TextBounds = TextService:GetTextSize(Text, 12, Enum.Font.GothamMedium, Vector2.new(240, 10000))
-            TooltipWidth = math.max(80, TextBounds.X + 24)
-            TooltipHeight = TextBounds.Y + 18
+            local Bounds = TextService:GetTextSize(Text, 12, Enum.Font.GothamMedium, Vector2.new(260, 10000))
+            TooltipWidth = math.max(68, math.ceil(Bounds.X) + 22)
+            TooltipHeight = math.ceil(Bounds.Y) + 14
             TooltipText.Text = Text
-            TooltipText.Size = UDim2.fromOffset(TextBounds.X + 4, TextBounds.Y + 4)
-            TooltipFrame.Size = UDim2.fromOffset(TooltipWidth, TooltipHeight)
-            TooltipFrame.Visible = true
+            TooltipText.Size = UDim2.fromOffset(math.ceil(Bounds.X) + 2, math.ceil(Bounds.Y) + 2)
+            TooltipHolder.Size = UDim2.fromOffset(TooltipWidth, TooltipHeight)
+            TooltipHolder.Visible = true
+            TooltipScale.Scale = 0.88
             TooltipFrame.BackgroundTransparency = 1
             TooltipText.TextTransparency = 1
             TooltipStroke.Transparency = 1
+            TooltipShadow.ImageTransparency = 1
             TooltipVisible = true
-            PositionTooltip()
-            TweenService:Create(TooltipFrame, TweenInfo.new(0.14, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
-                BackgroundTransparency = 0.05
-            }):Play()
-            TweenService:Create(TooltipText, TweenInfo.new(0.14, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
-                TextTransparency = 0
-            }):Play()
-            TweenService:Create(TooltipStroke, TweenInfo.new(0.14, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
-                Transparency = 0.6
-            }):Play()
+            SnapPlacement()
+            TweenService:Create(TooltipFrame, ShowTweenInfo, { BackgroundTransparency = 0.04 }):Play()
+            TweenService:Create(TooltipText, ShowTweenInfo, { TextTransparency = 0 }):Play()
+            TweenService:Create(TooltipStroke, ShowTweenInfo, { Transparency = 0.5 }):Play()
+            TweenService:Create(TooltipShadow, ShowTweenInfo, { ImageTransparency = 0.55 }):Play()
+            TweenService:Create(TooltipScale, ShowTweenInfo, { Scale = 1 }):Play()
         end
 
-        function Window:ShowTooltip(Text, Gui)
-            ShowTooltip(Text, Gui)
-        end
-
-        function Window:HideTooltip()
-            HideTooltip()
-        end
-
-        local CurrentEntry = nil
-        local HoverStarted = 0
-        local LostAt = 0
-        local TooltipDelay = 0.22
-        local HideGrace = 0.12
+        function Window:ShowTooltip(Text, Gui) ShowTooltip(Text) end
+        function Window:HideTooltip() HideTooltip() end
 
         RunService.RenderStepped:Connect(function()
-            local Found = nil
+            local Found
             for Index = #TooltipRegistry, 1, -1 do
                 local Entry = TooltipRegistry[Index]
                 if Entry and Entry.Gui and Entry.Gui.Parent then
@@ -4231,17 +4292,17 @@ local KeybindSec = nil
                         break
                     end
                 else
+                    if Entry and Entry.Gui then RegistryByGui[Entry.Gui] = nil end
                     table.remove(TooltipRegistry, Index)
                 end
             end
+
             if Found ~= CurrentEntry then
                 if Found and CurrentEntry and Found.Text == CurrentEntry.Text then
                     CurrentEntry = Found
                     LostAt = 0
                 elseif Found == nil and CurrentEntry ~= nil then
-                    if LostAt == 0 then
-                        LostAt = os.clock()
-                    end
+                    if LostAt == 0 then LostAt = os.clock() end
                     if os.clock() - LostAt >= HideGrace then
                         CurrentEntry = nil
                         LostAt = 0
@@ -4251,28 +4312,61 @@ local KeybindSec = nil
                     CurrentEntry = Found
                     HoverStarted = os.clock()
                     LostAt = 0
-                    HideTooltip()
+                    if TooltipVisible then HideTooltip() end
                 end
             else
                 LostAt = 0
             end
+
             if CurrentEntry and os.clock() - HoverStarted >= TooltipDelay then
                 if not TooltipVisible or TooltipText.Text ~= CurrentEntry.Text then
-                    ShowTooltip(CurrentEntry.Text, CurrentEntry.Gui)
+                    ShowTooltip(CurrentEntry.Text)
+                else
+                    GlidePlacement()
                 end
-                PositionTooltip()
             end
         end)
 
         function Window:SetTooltip(Gui, Text)
             if not Gui or not Text or Text == "" then return end
+            local Existing = RegistryByGui[Gui]
+            if Existing then
+                Existing.Text = Text
+                return
+            end
+            local Entry = { Gui = Gui, Text = Text }
+            RegistryByGui[Gui] = Entry
+            table.insert(TooltipRegistry, Entry)
+            Gui.AncestryChanged:Connect(function(_, Parent)
+                if not Parent then
+                    RegistryByGui[Gui] = nil
+                    for Index = #TooltipRegistry, 1, -1 do
+                        if TooltipRegistry[Index].Gui == Gui then
+                            table.remove(TooltipRegistry, Index)
+                        end
+                    end
+                    if CurrentEntry and CurrentEntry.Gui == Gui then
+                        CurrentEntry = nil
+                        HideTooltip()
+                    end
+                end
+            end)
+        end
+
+        function Window:ClearTooltip(Gui)
+            if not Gui then return end
+            RegistryByGui[Gui] = nil
             for Index = #TooltipRegistry, 1, -1 do
                 if TooltipRegistry[Index].Gui == Gui then
                     table.remove(TooltipRegistry, Index)
                 end
             end
-            table.insert(TooltipRegistry, { Gui = Gui, Text = Text })
+            if CurrentEntry and CurrentEntry.Gui == Gui then
+                CurrentEntry = nil
+                HideTooltip()
+            end
         end
+
         function Window:GetTooltipTargets()
             local Result = {}
             for _, Entry in ipairs(TooltipRegistry) do
